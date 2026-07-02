@@ -1,0 +1,562 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* 专业配色系统 - Enterprise SaaS Style */
+  --background: oklch(0.98 0.005 250);
+  --foreground: oklch(0.15 0.02 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0.02 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0.02 250);
+
+  /* Indigo → Violet 渐变主色调 */
+  --primary: oklch(0.55 0.22 250);
+  --primary-foreground: oklch(1 0 0);
+
+  /* 辅助色 - 更柔和的蓝色调 */
+  --secondary: oklch(0.94 0.02 250);
+  --secondary-foreground: oklch(0.25 0.02 250);
+
+  --muted: oklch(0.96 0.005 250);
+  --muted-foreground: oklch(0.5 0.02 250);  /* 提升对比度到 4.5:1+ */
+
+  /* 强调色 - 渐变辅助 */
+  --accent: oklch(0.55 0.22 280);
+  --accent-foreground: oklch(1 0 0);
+
+  /* 错误色 - 更温和的红色 */
+  --destructive: oklch(0.577 0.245 27.325);
+
+  /* 边框和输入框 - 更清晰的边框 */
+  --border: oklch(0.9 0.01 250);
+  --input: oklch(0.9 0.01 250);
+  --ring: oklch(0.6 0.22 250);
+
+  /* 图表色彩 */
+  --chart-1: oklch(0.55 0.22 250);  /* Indigo */
+  --chart-2: oklch(0.6 0.2 280);    /* Violet */
+  --chart-3: oklch(0.65 0.2 150);   /* Cyan */
+  --chart-4: oklch(0.6 0.22 45);    /* Amber */
+  --chart-5: oklch(0.55 0.22 0);    /* Rose */
+
+  /* 圆角系统 - 更现代的圆角 */
+  --radius: 0.75rem;
+
+  /* 侧边栏色彩 */
+  --sidebar: oklch(0.98 0.005 250);
+  --sidebar-foreground: oklch(0.15 0.02 250);
+  --sidebar-primary: oklch(0.55 0.22 250);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.94 0.02 250);
+  --sidebar-accent-foreground: oklch(0.25 0.02 250);
+  --sidebar-border: oklch(0.9 0.01 250);
+  --sidebar-ring: oklch(0.6 0.22 250);
+
+  /* 字体系统 */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.dark {
+  /* 深色模式配色 - 保持专业感 */
+  --background: oklch(0.145 0.02 250);
+  --foreground: oklch(0.95 0.01 250);
+  --card: oklch(0.19 0.02 250);
+  --card-foreground: oklch(0.95 0.01 250);
+  --popover: oklch(0.19 0.02 250);
+  --popover-foreground: oklch(0.95 0.01 250);
+
+  /* 深色模式下的 Indigo 主色 - 略微提亮 */
+  --primary: oklch(0.65 0.22 250);
+  --primary-foreground: oklch(0.15 0.02 250);
+
+  /* 辅助色 - 深灰蓝调 */
+  --secondary: oklch(0.25 0.02 250);
+  --secondary-foreground: oklch(0.95 0.01 250);
+
+  --muted: oklch(0.22 0.02 250);
+  --muted-foreground: oklch(0.75 0.01 250);  /* 提升深色模式对比度到 4.5:1+ */
+
+  /* 强调色 - Violet 深色模式 */
+  --accent: oklch(0.65 0.22 280);
+  --accent-foreground: oklch(0.95 0.01 250);
+
+  /* 错误色 - 深色模式下更饱和 */
+  --destructive: oklch(0.65 0.25 27);
+
+  /* 边框和输入框 - 半透明 */
+  --border: oklch(0.25 0.02 250 / 0.5);
+  --input: oklch(0.25 0.02 250 / 0.5);
+  --ring: oklch(0.65 0.22 250);
+
+  /* 图表色彩 - 深色模式调整 */
+  --chart-1: oklch(0.65 0.22 250);
+  --chart-2: oklch(0.65 0.2 280);
+  --chart-3: oklch(0.65 0.2 150);
+  --chart-4: oklch(0.65 0.22 45);
+  --chart-5: oklch(0.55 0.22 0);
+
+  /* 侧边栏色彩 */
+  --sidebar: oklch(0.19 0.02 250);
+  --sidebar-foreground: oklch(0.95 0.01 250);
+  --sidebar-primary: oklch(0.65 0.22 250);
+  --sidebar-primary-foreground: oklch(0.15 0.02 250);
+  --sidebar-accent: oklch(0.25 0.02 250);
+  --sidebar-accent-foreground: oklch(0.95 0.01 250);
+  --sidebar-border: oklch(0.25 0.02 250 / 0.5);
+  --sidebar-ring: oklch(0.65 0.22 250);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans scroll-smooth;
+    /* 预留滚动条空间，避免页面切换时滚动条出现/消失导致布局偏移 */
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans font-semibold tracking-tight;
+  }
+
+  h1 {
+    @apply text-4xl sm:text-5xl;
+  }
+
+  h2 {
+    @apply text-3xl sm:text-4xl;
+  }
+
+  h3 {
+    @apply text-2xl sm:text-3xl;
+  }
+
+  h4 {
+    @apply text-xl sm:text-2xl;
+  }
+
+  /* Focus styles */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-primary/20 text-primary;
+  }
+
+  /* 确保至少 44px 的触摸目标 - 仅原生交互元素 */
+  button, a, input, select, textarea {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* 自定义可点击元素在组件内单独定义 */
+}
+
+/* Custom animations and utilities */
+@layer utilities {
+  /* Smooth scrollbar */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--color-muted-foreground) / 0.3) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--color-muted-foreground) / 0.3);
+    border-radius: 3px;
+    transition: background-color 150ms ease-out;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(var(--color-muted-foreground) / 0.5);
+  }
+
+  /* 隐藏滚动条 */
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Dark mode scrollbar - 确保对比度足够 */
+  @media (prefers-color-scheme: dark) {
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background-color: rgb(var(--color-muted-foreground) / 0.4);
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+      background-color: rgb(var(--color-muted-foreground) / 0.6);
+    }
+  }
+
+  /* 渐变文字 */
+  .gradient-text {
+    @apply bg-gradient-to-r from-indigo-500 to-violet-600 bg-clip-text text-transparent;
+  }
+
+  /* 渐变按钮 */
+  .gradient-primary {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  }
+
+  /* Glass effect */
+  .glass {
+    @apply bg-white/80 dark:bg-gray-900/80 backdrop-blur-md;
+  }
+
+  /* Animations - 统一使用动画时长变量 */
+  @keyframes shimmer-skeleton {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  @keyframes shimmer-wide {
+    0% {
+      background-position: -1000px 0;
+    }
+    100% {
+      background-position: 1000px 0;
+    }
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.8);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(2);
+      opacity: 0;
+    }
+  }
+
+  @keyframes shimmer-bg {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .animate-shimmer {
+    animation: shimmer-wide var(--duration-slow) infinite linear;
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(255, 255, 255, 0.1) 50%,
+      transparent 100%
+    );
+    background-size: 1000px 100%;
+  }
+
+  .pulse-ring {
+    animation: pulse-ring 1.5s infinite;
+  }
+
+  /* Skeleton loading - 优化为更现代的样式 */
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+      90deg,
+      rgb(243 244 246) 0%,
+      rgb(229 231 235) 50%,
+      rgb(243 244 246) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer-skeleton var(--duration-normal) infinite;
+    border-radius: 0.5rem;
+  }
+
+  .dark .skeleton {
+    background: linear-gradient(
+      90deg,
+      rgb(55 65 81) 0%,
+      rgb(75 85 99) 50%,
+      rgb(55 65 81) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer-skeleton var(--duration-normal) infinite;
+  }
+
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.3) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer-skeleton var(--duration-slow) infinite;
+  }
+
+  .dark .skeleton::after {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.08) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer-skeleton var(--duration-slow) infinite;
+  }
+
+  .skeleton-text {
+    height: 1rem;
+    border-radius: 0.25rem;
+  }
+
+  .skeleton-title {
+    height: 1.5rem;
+    width: 60%;
+    border-radius: 0.375rem;
+  }
+
+  .skeleton-avatar {
+    border-radius: 50%;
+  }
+
+  .skeleton-button {
+    height: 2.5rem;
+    width: 6rem;
+    border-radius: 0.5rem;
+  }
+
+  .skeleton-card {
+    height: 12rem;
+    border-radius: 0.75rem;
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      rgb(243 244 246 / 0.5) 0%,
+      rgb(229 231 235) 50%,
+      rgb(243 244 246 / 0.5) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer-bg 2s infinite linear;
+  }
+
+  .dark .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      rgb(55 65 81 / 0.5) 0%,
+      rgb(75 85 99) 50%,
+      rgb(55 65 81 / 0.5) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer-bg 2s infinite linear;
+  }
+
+  /* Skeleton with backdrop blur effect */
+  .skeleton-glass {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .dark .skeleton-glass {
+    background: rgba(55, 65, 81, 0.6);
+  }
+
+}
+
+/* 平滑过渡 */
+.transition-soft {
+  transition: all 200ms ease-out;
+}
+
+/* 可访问性增强 */
+@media (prefers-contrast: high) {
+  :focus-visible {
+    @apply ring-4 ring-ring ring-offset-4;
+  }
+}
+
+/* 打印样式增强 */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    @apply bg-white text-black;
+  }
+}
+
+/* ========================================
+   Accessibility & Animation System
+   ======================================== */
+
+/* 1. Reduced Motion - 尊重用户的动画偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* 保持必要的内容变化（如焦点指示器） */
+  :focus-visible {
+    transition-duration: 0ms !important;
+  }
+}
+
+/* 2. High Contrast Mode - 高对比度模式支持 */
+@media (prefers-contrast: high) {
+  :root {
+    --border: oklch(0 0 0 / 0.8);
+    --input: oklch(0 0 0 / 0.8);
+    --muted-foreground: oklch(0.3 0 0);
+  }
+
+  .dark {
+    --border: oklch(1 0 0 / 0.8);
+    --input: oklch(1 0 0 / 0.8);
+    --muted-foreground: oklch(0.85 0 0);
+  }
+
+  :focus-visible {
+    @apply ring-4 ring-ring ring-offset-4;
+  }
+}
+
+/* 3. Z-Index 层级系统 - 确保 z-index 一致性 */
+:root {
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal-backdrop: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+  --z-popover: 1000;
+}
+
+/* 4. 动画时长系统 - 统一动画节奏 */
+:root {
+  --duration-instant: 0ms;
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 400ms;
+
+  --easing-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --easing-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --easing-accelerate: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* 5. 触摸反馈增强 */
+@media (hover: hover) and (pointer: fine) {
+  .btn-interactive {
+    @apply transition-all duration-[var(--duration-fast)] ease-[var(--easing-default)];
+  }
+}
+
+/* 6. 确保所有可点击元素有 cursor-pointer */
+a, button, [role="button"], [role="link"], input[type="submit"], input[type="button"], label[for] {
+  cursor: pointer;
+}
+
+/* 禁用状态保持可访问性 */
+button:disabled, input:disabled, select:disabled, textarea:disabled {
+  cursor: not-allowed;
+}
+
+/* 7. 焦点管理 - 防止焦点丢失 */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* 8. 打印时隐藏交互元素 */
+@media print {
+  button, .no-print, [role="button"] {
+    display: none !important;
+  }
+}
